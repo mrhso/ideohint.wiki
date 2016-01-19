@@ -12,8 +12,6 @@ hgfhint features.hgf -o hints.hgi           <PARAMETERS HERE>
 applyhgi hints.hgi hans.sfd -o hans-out.sfd <PARAMETERS HERE AGAIN>
 ```
 
-But parameters, well, huh.
-
 Preparation
 -----------
 

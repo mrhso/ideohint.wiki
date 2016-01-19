@@ -73,7 +73,8 @@ The makefile should end up saying:
   
   ```Bash
   # merge props with glyph to produce a minimal sfd
-  cat font.props NAME.glyph | \
+  # hack BeginChars to match your encoding
+  ( sed '$d' font.props; echo 'BeginChars: 65540 1'; echo; cat NAME.glyph; echo EndChars; echo EndSplineFont ) | \
     ~/node_modules/sfdhanautohint/fontforge-scripts/extract-han.pe /dev/stdin /dev/stdout | \
     hgfhint -o NAME.hgi /dev/stdin
   ```

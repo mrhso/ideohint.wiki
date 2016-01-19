@@ -4,7 +4,7 @@ This should be merged into README someday after I have sorted this out by a bit.
 
 sfdhanautohint requires a lot of CPU, so be advised first.
 
-Basically there are just three steps:
+Basically there are just three steps (already in readme):
 
 ```Bash
 extract-features hans.sfd -o features.hgf   <PARAMETERS HERE>
@@ -17,7 +17,7 @@ But parameters, well, huh.
 Preparation
 -----------
 
-The input sfd must:
+The input sfd must (already in README):
 
 1. include correct and complete TT point index info. You can obtain such an sfd by exporting to ttf and then convert ing back to sfd.
 2. contain han characters (kanjis) only.
@@ -64,7 +64,18 @@ Using Makefiles with `-j` is recommended. GNU Parallel might work if you want to
 More Makefile
 -------------
 
-If you are developing a font and want to use the dependency tracking features of Makefiles, you can use some per-glyph file layout provided by the SFDir layout.
+If you are developing a font and want to use the dependency tracking features of Makefiles, you can try some per-glyph file layout provided by the SFDir layout. In this way, you will be able to auto-update some per-glyph hinting info.
 
 The makefile should end up saying:
 
+- The big hgi file depends on hgis for each `$(patsubst %.glyph,%.hgi,$(wildcard src/foo.sfdir/*.glyph))`. The procedure to run.. well, merge them together.
+- The compile procedure for a glyph to an hgi looks like:
+  
+  ```Bash
+  # merge props with glyph to produce a minimal sfd
+  cat font.props NAME.glyph | \
+    ~/node_modules/sfdhanautohint/fontforge-scripts/extract-han.pe /dev/stdin /dev/stdout | \
+    hgfhint -o NAME.hgi /dev/stdin
+  ```
+  - Non-han characters as well as hint info will (hopefully) be filtered out by `extract-han.pe`.
+  - Will anyone actually write the makefiles?

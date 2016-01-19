@@ -66,8 +66,8 @@ If you are developing a font and want to use the dependency tracking features of
 
 The makefile should end up saying:
 
-- The big hgi file depends on hgis for each `$(patsubst %.glyph,%.hgi,$(wildcard src/foo.sfdir/*.glyph))`. The procedure to run.. well, merge them together.
-- The compile procedure for a glyph to an hgi looks like:
+- The big hgi file depends on hgis for each `$(patsubst %.glyph,%.hgi,$(wildcard src/foo.sfdir/*.glyph))`, and making it is just merging the hgi files.
+- The procedure for making an `.hgi` from a `.glyph` looks like:
   
   ```Bash
   # merge props with glyph to produce a minimal sfd

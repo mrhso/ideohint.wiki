@@ -34,7 +34,7 @@ Parameter Adjustment
 
 Parameters determine how sfdhanautohint acts in various ways. Refer to README for more info.
 
-Never forget about UPM.
+What blue zones are: http://www.freetype.org/autohinting/blues.html
 
 When using `paramadj`, you should turn off all browser scaling. While people often use `永東國酬愛鬱三力今靈書鷹袋` to see main design characteristics of a CJK typeface, you might need some different sets of characters or even some per-character checking.
 

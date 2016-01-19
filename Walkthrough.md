@@ -62,7 +62,7 @@ Using Makefiles with `-j` is recommended. GNU Parallel might work if you want to
 More Makefile
 -------------
 
-If you are developing a font and want to use the dependency tracking features of Makefiles, you can try some per-glyph file layout provided by the SFDir layout. In this way, you will be able to auto-update some per-glyph hinting info.
+If you are developing a font and want to use the dependency tracking features of Makefiles, you can try some per-glyph file layout provided by the SFDir layout. In this way, you will be able to do some glyph-level increment hint generation.
 
 The makefile should end up saying:
 
